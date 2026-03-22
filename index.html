@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRONMAN 70.3 🔴 Live streaming TV Channel HD</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-red: #ff0000;
+            --dark-bg: #0f0f0f;
+            --text-white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        .header {
+            padding: 20px;
+            background: linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%);
+        }
+
+        h1 { font-size: 24px; color: var(--primary-red); margin-bottom: 5px; }
+        .event-info { font-size: 16px; color: #ccc; margin-bottom: 20px; }
+
+        /* Video Player Simulation */
+        .video-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            cursor: pointer;
+            border: 2px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(255,0,0,0.2);
+        }
+
+        .main-img { width: 100%; display: block; }
+
+        .live-indicator {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 0, 0, 0.8);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink { 0% {opacity:1;} 50% {opacity:0.3;} 100% {opacity:1;} }
+
+        .hd-indicator {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+            border: 1px solid #fff;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .player-controls {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, transparent 100%);
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-sizing: border-box;
+        }
+
+        /* Countdown Overlay */
+        #countdown {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+            z-index: 10;
+        }
+
+        /* Buttons Section */
+        .btn-container {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .live-btn {
+            background-color: var(--primary-red);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 20px;
+            text-transform: uppercase;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+            animation: zoomInOut 1.5s infinite;
+            display: inline-block;
+        }
+
+        @keyframes zoomInOut {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        .free-account-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            display: inline-block;
+        }
+
+        /* Device Section */
+        .devices {
+            background: #1a1a1a;
+            padding: 30px;
+            margin-top: 40px;
+        }
+        .device-icons {
+            font-size: 30px;
+            color: #888;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        /* Comments Section */
+        .comment-section {
+            max-width: 800px;
+            margin: 40px auto;
+            text-align: left;
+            background: #151515;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .comment-item {
+            border-bottom: 1px solid #333;
+            padding: 15px 0;
+            display: flex;
+            gap: 15px;
+        }
+        .user-img { width: 50px; height: 50px; border-radius: 50%; background: #444; }
+        .user-name { font-weight: bold; color: #4267B2; }
+
+        /* Notification Popup */
+        #notification {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            color: black;
+            padding: 10px 20px;
+            border-radius: 10px;
+            display: none;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            z-index: 100;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .telegram-box {
+            background: #0088cc;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 400px;
+        }
+        .telegram-box a { color: white; text-decoration: none; font-weight: bold; }
+
+        .ads-footer { margin-top: 50px; color: #444; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>IRONMAN 70.3 🔴 Live streaming TV Channel HD</h1>
+        <div class="event-info">
+            <i class="fa fa-calendar"></i> Today, March 22, 2026 | 
+            <i class="fa fa-map-marker-alt"></i> Davao City, Philippines (Global Coverage)
+        </div>
+    </div>
+
+    <!-- Video Player -->
+    <div class="video-container" onclick="startRedirect()">
+        <div id="countdown">Buffering... 1s</div>
+        <img src="https://is.gd/YSu6iG" alt="Live Event" class="main-img">
+        
+        <div class="live-indicator">● LIVE</div>
+        <div class="hd-indicator">HD 4K</div>
+        
+        <div class="play-overlay">
+            <i class="fa fa-play-circle"></i>
+        </div>
+
+        <div class="player-controls">
+            <i class="fa fa-pause"></i>
+            <span>00:00:00</span>
+            <div style="flex-grow: 1; height: 4px; background: rgba(255,255,255,0.3); border-radius: 2px;">
+                <div style="width: 30%; height: 100%; background: red;"></div>
+            </div>
+            <i class="fa fa-volume-up"></i>
+            <i class="fa fa-cog"></i>
+            <i class="fa fa-expand"></i>
+        </div>
+    </div>
+
+    <!-- Direct Buttons -->
+    <div class="btn-container">
+        <a href="https://kirujh.com/af?o=8c33a882c693e2abec60d9cbe4aba323:d39490c75cefc6205f42e7a5a4916ebf&v=ironman" class="live-btn">GO LIVE</a>
+        <a href="https://kirujh.com/af?o=8c33a882c693e2abec60d9cbe4aba323:d39490c75cefc6205f42e7a5a4916ebf&v=ironman" class="live-btn">WATCH LIVE NOW</a>
+    </div>
+
+    <div class="telegram-box">
+        <a href="https://t.me/+14O_azoxb-U4MDVl" target="_blank">
+            <i class="fab fa-telegram"></i> Join Telegram to Watch All Sports Live
+        </a>
+    </div>
+
+    <p style="padding: 0 20px; color: #aaa;">
+        Live Stream on Today Stream Online, TV Coverage, Replays, Highlights from Anywhere at Anytime.
+    </p>
+
+    <div class="devices">
+        Optimized for:
+        <div class="device-icons">
+            <i class="fab fa-apple" title="iPhone/Mac"></i>
+            <i class="fab fa-android" title="Android"></i>
+            <i class="fab fa-windows" title="PC"></i>
+            <i class="fab fa-playstation" title="PS4/PS5"></i>
+            <i class="fab fa-xbox" title="Xbox One"></i>
+            <i class="fa fa-tv" title="Smart TV"></i>
+        </div>
+    </div>
+
+    <a href="https://kirujh.com/af?o=8c33a882c693e2abec60d9cbe4aba323:d39490c75cefc6205f42e7a5a4916ebf&v=ironman" class="free-account-btn">
+        CREATE A FREE ACCOUNT
+    </a>
+
+    <!-- Comments -->
+    <div class="comment-section">
+        <h3>Recent Comments (184)</h3>
+        <div id="dynamic-comments">
+            <div class="comment-item">
+                <img src="https://i.pravatar.cc/50?u=1" class="user-img">
+                <div>
+                    <div class="user-name">John Smith</div>
+                    <div>Amazing quality! No lag from USA. Thanks for the link!</div>
+                    <small style="color:#666">2 minutes ago</small>
+                </div>
+            </div>
+            <div class="comment-item">
+                <img src="https://i.pravatar.cc/50?u=2" class="user-img">
+                <div>
+                    <div class="user-name">Sarah Wilson</div>
+                    <div>Finally found a working stream for Ironman Davao. Go Philippines!</div>
+                    <small style="color:#666">5 minutes ago</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Popups -->
+    <div id="notification">
+        <img src="https://i.pravatar.cc/40" id="notif-img" style="border-radius: 50%;">
+        <div>
+            <b id="notif-user"></b> just liked the stream!
+        </div>
+    </div>
+
+    <!-- Ads placeholder at bottom -->
+    <div class="ads-footer">
+        <p>Sponsored Advertisements</p>
+        <!-- Place Ad scripts here -->
+    </div>
+
+    <!-- Histats.com START -->
+    <script type="text/javascript">var _Hasync= _Hasync|| [];
+    _Hasync.push(['Histats.start', '1,4879532,4,0,0,0,00010000']);
+    _Hasync.push(['Histats.fasi', '1']);
+    _Hasync.push(['Histats.track_hits', '']);
+    (function() {
+    var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+    hs.src = ('//s10.histats.com/js15_as.js');
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+    })();</script>
+    <noscript><a href="/" target="_blank"><img src="//sstatic1.histats.com/0.gif?4879532&101" alt="free hit counter" border="0"></a></noscript>
+    <!-- Histats.com END -->
+
+    <script>
+        function startRedirect() {
+            const cd = document.getElementById('countdown');
+            cd.style.display = 'flex';
+            setTimeout(() => {
+                window.location.href = "https://kirujh.com/af?o=8c33a882c693e2abec60d9cbe4aba323:d39490c75cefc6205f42e7a5a4916ebf&v=ironman";
+            }, 1000);
+        }
+
+        // Live Notification System
+        const names = ["Robert F.", "Emily R.", "Michael B.", "Jessica D.", "David L.", "Sophia M."];
+        function showNotification() {
+            const notif = document.getElementById('notification');
+            const user = document.getElementById('notif-user');
+            const img = document.getElementById('notif-img');
+            
+            user.innerText = names[Math.floor(Math.random() * names.length)];
+            img.src = "https://i.pravatar.cc/40?u=" + Math.random();
+            
+            notif.style.display = 'flex';
+            setTimeout(() => { notif.style.display = 'none'; }, 4000);
+        }
+
+        setInterval(showNotification, 8000);
+    </script>
+</body>
+</html>
